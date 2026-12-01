@@ -53,7 +53,7 @@ function CountUpNumber({
 
 export default function ProofSection() {
   return (
-    <section className="relative py-16 md:py-22 bg-midnight text-ivory overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-midnight text-ivory overflow-hidden">
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[420px] bg-forge-glow blur-3xl opacity-25 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">

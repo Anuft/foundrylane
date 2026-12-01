@@ -45,7 +45,7 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
   return (
     <section
       id="book"
-      className="relative py-16 md:py-22 bg-midnight text-ivory overflow-hidden border-t border-gold/25"
+      className="relative py-16 md:py-24 bg-midnight text-ivory overflow-hidden border-t border-gold/25"
     >
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-forge-glow blur-3xl opacity-30 pointer-events-none" />
 
@@ -62,10 +62,7 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
           {/* Molten Gold Fill CTA Button */}
           <div className="flex flex-col items-center">
             <button
-              onClick={() => {
-                triggerEmberBurst();
-                onOpenBookingModal();
-              }}
+              onClick={onOpenBookingModal}
               data-cursor="MOLTEN"
               className="relative group overflow-hidden px-9 py-4 rounded-sm border border-gold bg-midnight text-ivory font-sans font-semibold text-xs tracking-[0.2em] uppercase transition-all duration-300 shadow-gold-md hover:shadow-gold-lg"
             >

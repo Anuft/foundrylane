@@ -20,12 +20,14 @@ export default function Preloader({ onLoadingComplete }: PreloaderProps) {
       return;
     }
 
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+
     // Brisk, refined furnace heating curve (~0.9s)
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(() => {
+          closeTimer = setTimeout(() => {
             setIsDone(true);
             if (onLoadingComplete) onLoadingComplete();
           }, 550);
@@ -36,7 +38,10 @@ export default function Preloader({ onLoadingComplete }: PreloaderProps) {
       });
     }, 28);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (closeTimer) clearTimeout(closeTimer);
+    };
   }, [onLoadingComplete]);
 
   const handleSkip = () => {
@@ -102,7 +107,11 @@ export default function Preloader({ onLoadingComplete }: PreloaderProps) {
           </div>
 
           {/* Central Loader Content */}
-          <div className="relative z-30 flex flex-col items-center justify-center px-6 text-center">
+          <motion.div
+            animate={progress === 100 ? { opacity: 0, scale: 0.96 } : { opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-30 flex flex-col items-center justify-center px-6 text-center"
+          >
             {/* Monogram / Brand mark */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -226,7 +235,7 @@ export default function Preloader({ onLoadingComplete }: PreloaderProps) {
             >
               Skip intro
             </button>
-          </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

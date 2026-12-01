@@ -87,7 +87,16 @@ export default function StrategySlotPicker({
     return () => clearInterval(timer);
   }, []);
 
-  const days = useMemo(() => (now ? buildLiveDays(now) : []), [now]);
+  const slotBucket = now
+    ? `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}-${Math.floor(
+        now.getMinutes() / 5
+      )}`
+    : "";
+
+  const days = useMemo(() => {
+    if (!slotBucket) return [];
+    return buildLiveDays(new Date());
+  }, [slotBucket]);
 
   useEffect(() => {
     if (days.length === 0) return;
@@ -156,7 +165,8 @@ export default function StrategySlotPicker({
           localTime: liveClockDisplay,
         }),
       });
-      const apiData = await apiRes.json();
+      const apiText = await apiRes.text();
+      const apiData = apiText ? JSON.parse(apiText) : { ok: false, fallbackToFormSubmit: true };
 
       if (apiData.ok) {
         setConfirmed(true);
@@ -191,8 +201,15 @@ export default function StrategySlotPicker({
         }
       );
 
-      const fsData = await fsRes.json();
-      const isSuccess = fsData.success === "true" || fsData.success === true;
+      const fsText = await fsRes.text();
+      let fsData: { success?: boolean | string; message?: string } = {};
+      try {
+        fsData = fsText ? JSON.parse(fsText) : {};
+      } catch {
+        fsData = { success: false, message: "Unexpected response from mail relay." };
+      }
+
+      const isSuccess = fsRes.ok && (fsData.success === "true" || fsData.success === true);
 
       if (isSuccess) {
         setConfirmed(true);

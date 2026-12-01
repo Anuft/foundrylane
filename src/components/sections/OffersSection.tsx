@@ -12,7 +12,7 @@ export default function OffersSection({ onOpenBooking }: OffersSectionProps) {
   return (
     <section
       id="offers"
-      className="relative py-16 md:py-22 bg-[#0B1220] text-ivory overflow-hidden border-t border-gold/15"
+      className="relative py-16 md:py-24 bg-[#0B1220] text-ivory overflow-hidden border-t border-gold/15"
     >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[480px] bg-forge-glow blur-3xl opacity-20 pointer-events-none" />
 

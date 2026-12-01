@@ -13,7 +13,7 @@ export default function ProblemSection() {
   };
 
   return (
-    <section className="relative py-16 md:py-22 bg-midnight text-ivory overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-midnight text-ivory overflow-hidden">
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[520px] h-[520px] bg-oxblood-vignette blur-3xl opacity-30 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">

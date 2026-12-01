@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 
 export default function ShiftSection() {
   return (
-    <section className="relative py-16 md:py-22 bg-ivory text-midnight overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-ivory text-midnight overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}

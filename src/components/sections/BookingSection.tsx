@@ -1,23 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { siteConfig } from "@/config/site";
 import { triggerEmberBurst } from "../booking/EmberBurst";
+import StrategySlotPicker from "../booking/StrategySlotPicker";
 import Cal, { getCalApi } from "@calcom/embed-react";
-import { Calendar, ShieldCheck, Check, Clock, ExternalLink } from "lucide-react";
+import { Calendar, ShieldCheck, ExternalLink } from "lucide-react";
 
 interface BookingSectionProps {
   onOpenBookingModal: () => void;
 }
 
-const PREVIEW_DAYS = ["Tue, Oct 13", "Wed, Oct 14", "Thu, Oct 15"];
-const PREVIEW_TIMES = ["10:00 AM", "1:30 PM", "4:00 PM"];
-
 export default function BookingSection({ onOpenBookingModal }: BookingSectionProps) {
-  const [bookingConfirmed, setBookingConfirmed] = useState(false);
-  const [selectedDay, setSelectedDay] = useState(PREVIEW_DAYS[0]);
-  const [selectedTime, setSelectedTime] = useState(PREVIEW_TIMES[1]);
-
   const isPlaceholderCal = siteConfig.booking.calLink.includes("YOUR-USERNAME");
   const calLinkPath = siteConfig.booking.calLink
     .replace("https://cal.com/", "")
@@ -39,7 +33,6 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
         cal("on", {
           action: "bookingSuccessful",
           callback: () => {
-            setBookingConfirmed(true);
             triggerEmberBurst();
           },
         });
@@ -48,11 +41,6 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
       }
     })();
   }, [isPlaceholderCal]);
-
-  const handleConfirmSlot = () => {
-    setBookingConfirmed(true);
-    triggerEmberBurst();
-  };
 
   return (
     <section
@@ -124,87 +112,7 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
               />
             </div>
           ) : (
-            <div className="p-6 sm:p-8 bg-midnight/70">
-              {bookingConfirmed ? (
-                <div className="py-10 text-center space-y-3">
-                  <div className="w-12 h-12 rounded-full bg-gold/15 border border-gold mx-auto flex items-center justify-center">
-                    <Check className="w-6 h-6 text-gold" />
-                  </div>
-                  <h3 className="font-heading text-2xl text-ivory">
-                    Strategy Call Reserved
-                  </h3>
-                  <p className="text-sm text-ivory/75 font-light">
-                    {selectedDay} at {selectedTime} · Preview confirmation triggered.
-                  </p>
-                  <button
-                    onClick={() => setBookingConfirmed(false)}
-                    className="mt-2 text-xs uppercase tracking-widest text-gold hover:text-gold-light underline"
-                  >
-                    Choose another slot
-                  </button>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                  <div className="md:col-span-5 space-y-3 border-b md:border-b-0 md:border-r border-gold/15 pb-5 md:pb-0 md:pr-6">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-gold">
-                      Cal.com Ready
-                    </span>
-                    <h3 className="font-heading text-xl text-ivory">
-                      Brand Strategy Diagnostic
-                    </h3>
-                    <div className="flex items-center space-x-2 text-xs text-slate-caption">
-                      <Clock className="w-3.5 h-3.5 text-gold/70" />
-                      <span>30 minutes · Video Call</span>
-                    </div>
-                    <p className="text-xs text-ivory/65 font-light leading-relaxed">
-                      Update <code className="text-gold">YOUR-USERNAME</code> in{" "}
-                      <code className="text-gold">src/config/site.ts</code> to activate your live Cal.com calendar.
-                    </p>
-                  </div>
-
-                  <div className="md:col-span-7 space-y-4">
-                    <div className="grid grid-cols-3 gap-2">
-                      {PREVIEW_DAYS.map((day) => (
-                        <button
-                          key={day}
-                          onClick={() => setSelectedDay(day)}
-                          className={`py-2 px-3 rounded-sm border text-xs font-sans transition-colors ${
-                            selectedDay === day
-                              ? "border-gold bg-gold/15 text-gold-light"
-                              : "border-gold/20 text-ivory/70 hover:border-gold/40"
-                          }`}
-                        >
-                          {day}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2">
-                      {PREVIEW_TIMES.map((time) => (
-                        <button
-                          key={time}
-                          onClick={() => setSelectedTime(time)}
-                          className={`py-2 px-3 rounded-sm border text-xs font-mono transition-colors ${
-                            selectedTime === time
-                              ? "border-gold bg-gold/15 text-gold-light"
-                              : "border-gold/20 text-ivory/70 hover:border-gold/40"
-                          }`}
-                        >
-                          {time}
-                        </button>
-                      ))}
-                    </div>
-
-                    <button
-                      onClick={handleConfirmSlot}
-                      className="w-full py-3 rounded-sm bg-gold text-midnight font-sans font-semibold text-xs uppercase tracking-[0.18em] hover:bg-gold-light transition-colors"
-                    >
-                      Confirm {selectedDay} · {selectedTime}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
+            <StrategySlotPicker variant="inline" />
           )}
         </div>
       </div>

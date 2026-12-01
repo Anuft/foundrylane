@@ -47,9 +47,10 @@ export const siteConfig = {
   description:
     "The Foundry Lane turns founders into magnetic personal brands, so clients, investors and talent come to you already convinced.",
 
-  // Single source of truth for the Cal.com booking link
+  // Single source of truth for the Cal.com booking link & direct email
   booking: {
     calLink: "https://cal.com/YOUR-USERNAME/strategy-call",
+    contactEmail: "ahmdadnanbedira@gmail.com",
     duration: "30 minutes",
     reassurance: "30 minutes. No pitch. A clear direction for your brand.",
   },

@@ -93,12 +93,12 @@ export default function BookingSection({ onOpenBookingModal }: BookingSectionPro
               </span>
             </div>
             <a
-              href={siteConfig.booking.calLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={isPlaceholderCal ? `mailto:${siteConfig.booking.contactEmail}` : siteConfig.booking.calLink}
+              target={isPlaceholderCal ? undefined : "_blank"}
+              rel={isPlaceholderCal ? undefined : "noopener noreferrer"}
               className="text-gold/80 hover:text-gold flex items-center space-x-1 font-mono text-[11px]"
             >
-              <span>cal.com</span>
+              <span>{isPlaceholderCal ? siteConfig.booking.contactEmail : "cal.com"}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>

@@ -106,12 +106,12 @@ export default function CalBookingModal({ isOpen, onClose }: CalBookingModalProp
             <div className="px-6 py-3 bg-midnight-dark border-t border-gold/15 flex items-center justify-between text-xs text-slate-caption">
               <span>{siteConfig.hero.underCta}</span>
               <a
-                href={siteConfig.booking.calLink}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={isPlaceholderCal ? `mailto:${siteConfig.booking.contactEmail}` : siteConfig.booking.calLink}
+                target={isPlaceholderCal ? undefined : "_blank"}
+                rel={isPlaceholderCal ? undefined : "noopener noreferrer"}
                 className="text-gold/80 hover:text-gold flex items-center space-x-1"
               >
-                <span>Direct Cal Link</span>
+                <span>{isPlaceholderCal ? siteConfig.booking.contactEmail : "Direct Cal Link"}</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>

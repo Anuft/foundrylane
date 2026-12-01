@@ -44,7 +44,7 @@ export default function OffersSection({ onOpenBooking }: OffersSectionProps) {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: idx * 0.08 }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: idx * 0.04 }}
                 className={`relative rounded-sm flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 ${
                   isFlagship
                     ? "bg-midnight-surface/95 border-2 border-gold shadow-gold-md hover:shadow-gold-lg"
@@ -90,10 +90,10 @@ export default function OffersSection({ onOpenBooking }: OffersSectionProps) {
                   <button
                     onClick={onOpenBooking}
                     data-cursor="FIT"
-                    className={`w-full py-3.5 px-5 rounded-sm text-xs font-sans uppercase tracking-[0.16em] font-semibold flex items-center justify-center space-x-2 transition-all duration-300 ${
+                    className={`w-full py-3.5 px-5 rounded-sm border text-xs font-sans uppercase tracking-[0.16em] font-semibold flex items-center justify-center space-x-2 transition-all duration-300 ${
                       isFlagship
-                        ? "bg-gradient-to-r from-gold-dark via-gold to-gold-light text-midnight shadow-gold-sm hover:brightness-105"
-                        : "border border-gold/45 bg-midnight text-ivory hover:border-gold hover:text-gold"
+                        ? "border-gold bg-gradient-to-r from-gold-dark via-gold to-gold-light text-midnight shadow-gold-sm hover:brightness-105"
+                        : "border-gold/45 bg-midnight text-ivory hover:border-gold hover:text-gold"
                     }`}
                   >
                     <span>{tier.ctaText}</span>

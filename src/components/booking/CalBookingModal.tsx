@@ -20,6 +20,15 @@ export default function CalBookingModal({ isOpen, onClose }: CalBookingModalProp
     .replace("http://cal.com/", "");
 
   useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
     if (!isOpen || isPlaceholderCal) return;
 
     (async function () {
@@ -50,6 +59,9 @@ export default function CalBookingModal({ isOpen, onClose }: CalBookingModalProp
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Book Your Brand Strategy Call"
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 16 }}
